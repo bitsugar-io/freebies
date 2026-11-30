@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/lmittmann/tint v1.2.1
-	github.com/oapi-codegen/runtime v1.9.0
+	github.com/oapi-codegen/runtime v1.9.1
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 	golang.org/x/term v0.48.0
