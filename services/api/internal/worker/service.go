@@ -206,7 +206,8 @@ func reminderDue(triggeredAt time.Time, availableAt, expiresAt sql.NullTime, now
 // claimable day and its last day (see reminderDue). What was already sent is
 // read from the notifications table (kind "reminder", status "sent").
 func (s *Service) SendReminders(ctx context.Context) (*SendRemindersResult, error) {
-	activeDeals, err := s.queries.ListActiveTriggeredEvents(ctx)
+	now := s.clock() // one instant for the whole pass
+	activeDeals, err := s.queries.ListActiveTriggeredEvents(ctx, sqlTimeUTC(now))
 	if err != nil {
 		return nil, fmt.Errorf("listing active deals: %w", err)
 	}
@@ -214,7 +215,6 @@ func (s *Service) SendReminders(ctx context.Context) (*SendRemindersResult, erro
 	s.logger.Info("checking for active deals", "count", len(activeDeals))
 
 	var totalSent, totalFailed, totalUnknown int64
-	now := s.clock() // one instant for the whole pass
 	dayStart := time.Date(now.In(pacific).Year(), now.In(pacific).Month(), now.In(pacific).Day(),
 		0, 0, 0, 0, pacific).UTC().Format("2006-01-02 15:04:05")
 
