@@ -173,7 +173,7 @@ WHERE n.status = 'pending';
 SELECT te.*, e.*
 FROM triggered_events te
 JOIN events e ON te.event_id = e.id
-WHERE datetime(te.expires_at) > datetime('now')
+WHERE datetime(te.expires_at) > datetime(sqlc.arg(now))
 ORDER BY te.expires_at ASC;
 
 -- name: ListActiveTriggeredEventsForUser :many
