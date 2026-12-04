@@ -150,7 +150,7 @@ func runDealsList(cmd *cobra.Command, args []string) error {
 	queries := db.New(database)
 	ctx := context.Background()
 
-	deals, err := queries.ListActiveTriggeredEvents(ctx)
+	deals, err := queries.ListActiveTriggeredEvents(ctx, time.Now().UTC().Format("2006-01-02 15:04:05"))
 	if err != nil {
 		return fmt.Errorf("listing active deals: %w", err)
 	}
