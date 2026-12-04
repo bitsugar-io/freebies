@@ -161,7 +161,7 @@ func (h *Handler) GetToday(w http.ResponseWriter, r *http.Request) {
 
 // liveDeals lists every unexpired triggered deal, expiresAt ascending.
 func (h *Handler) liveDeals(ctx context.Context) ([]LiveDealResponse, error) {
-	rows, err := h.queries.ListActiveTriggeredEvents(ctx)
+	rows, err := h.queries.ListActiveTriggeredEvents(ctx, time.Now().UTC().Format("2006-01-02 15:04:05"))
 	if err != nil {
 		return nil, err
 	}
