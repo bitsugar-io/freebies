@@ -762,7 +762,7 @@ const listActiveTriggeredEvents = `-- name: ListActiveTriggeredEvents :many
 SELECT te.id, te.event_id, te.game_id, te.triggered_at, te.expires_at, te.payload, te.available_at, e.id, e.offer_id, e.team_id, e.team_name, e.league, e.team_color, e.icon, e.partner_name, e.offer_name, e.offer_description, e.trigger_condition, e.trigger_rule, e.region_code, e.offer_url, e.affiliate_url, e.affiliate_tagline, e.is_active, e.created_at, e.updated_at, e.sprite_id, e.in_venue, e.venue
 FROM triggered_events te
 JOIN events e ON te.event_id = e.id
-WHERE datetime(te.expires_at) > datetime('now')
+WHERE datetime(te.expires_at) > datetime(?1)
 ORDER BY te.expires_at ASC
 `
 
@@ -798,8 +798,8 @@ type ListActiveTriggeredEventsRow struct {
 	Venue            sql.NullString `json:"venue"`
 }
 
-func (q *Queries) ListActiveTriggeredEvents(ctx context.Context) ([]ListActiveTriggeredEventsRow, error) {
-	rows, err := q.db.QueryContext(ctx, listActiveTriggeredEvents)
+func (q *Queries) ListActiveTriggeredEvents(ctx context.Context, now interface{}) ([]ListActiveTriggeredEventsRow, error) {
+	rows, err := q.db.QueryContext(ctx, listActiveTriggeredEvents, now)
 	if err != nil {
 		return nil, err
 	}
