@@ -76,7 +76,7 @@ Build and push the image, then install all three charts: see [deploy-api.md](dep
 | `.github/workflows/go.yml`                  | push to `main`, pull requests touching Go, SQL or YAML | `go vet` and `go test` for the api and scheduler |
 | `.github/workflows/mobile.yml`              | push to `main`, pull requests                          | `bun install --frozen-lockfile`, `tsc --noEmit`  |
 | `.github/workflows/commit-lint.yml`         | pull requests                                          | Conventional Commits check                       |
-| `labeler.yml`, `greetings.yml`, `stale.yml` | issues and pull requests                               | Housekeeping                                     |
+| `labeler.yml`, `stale.yml`                  | issues and pull requests                               | Housekeeping                                     |
 
 None of them builds an image or deploys. Merging to `main` changes nothing in production until
 someone runs the steps in [deploy-api.md](deploy-api.md).
