@@ -108,8 +108,8 @@ github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 h1:2jIfOe
 github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27/go.mod h1:LpMjYa8iT3kMkAxsVCGfyXkBDOOKsziY6S2wSpEvY70=
 github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 h1:ds6Pm/S5xYXPmiqyebd0AeK0zHAAO7qHP1+JZauFnpA=
 github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15/go.mod h1:WqaHpxUhwzsE+NYp2TQitKclpwhi1XYp6wMsdg+yd/k=
-github.com/aws/aws-sdk-go-v2/service/pinpoint v1.48.14 h1:mhuDazR3MKUOwpY0vexsnty2lSj//aeOlOV4cSNWYUc=
-github.com/aws/aws-sdk-go-v2/service/pinpoint v1.48.14/go.mod h1:VY9laxdpni+axiScsPTfmDXFLxbd7Koq6tWojkaZMT8=
+github.com/aws/aws-sdk-go-v2/service/pinpoint v1.48.15 h1:XlXIQd9YvwNpb9k/xKouu7L631tMqpaIlLlxLuDy8LI=
+github.com/aws/aws-sdk-go-v2/service/pinpoint v1.48.15/go.mod h1:4bPfoERFZfabI5sJu2TwjAoDVvl5+OrXilvB6Hal/M8=
 github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 h1:iWgA/aDj99JAb3VO5PWw9iF5weoTQm7wxLEMT0Ex/MY=
 github.com/aws/aws-sdk-go-v2/service/signin v1.14.3/go.mod h1:7YfGlRtvWLx6EfPOM89plg0AcIyuFqOHhfK2iMCOI34=
 github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 h1:0fKFg9h8VR5qEHNgDn7CRMvYSsZHl0sBsMyeWsF6YXc=
